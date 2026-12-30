@@ -1,0 +1,12 @@
+App(
+    appid="firetv_remote",
+    name="Fire TV Remote",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="firetv_remote_app",
+    requires=["gui", "bt"],
+    stack_size=3 * 1024,
+    fap_version="1.0",
+    fap_description="Bluetooth remote for Amazon Fire TV sticks",
+    fap_category="Bluetooth",
+    fap_icon="icon.png",
+)

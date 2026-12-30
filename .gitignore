@@ -1,0 +1,7 @@
+dist/
+.vscode/
+.ufbt/
+.clang-format
+.clangd
+.editorconfig
+*.keys
