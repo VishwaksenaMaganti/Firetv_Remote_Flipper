@@ -3,7 +3,7 @@
 Use a Flipper Zero as a Bluetooth remote for an Amazon Fire TV Stick, even if you
 have lost the original remote. No Wi-Fi, phone or OTG cable is needed.
 
-![The searching, main and media screens](docs/images/overview.png)
+![The searching, main, media and options screens](docs/images/overview.png)
 
 - Pairs from the Fire TV's "remote not found" screen, with no PIN
 - Upright layout, held like a normal remote, with a large round pad

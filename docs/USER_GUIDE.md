@@ -34,7 +34,7 @@ The button you press lights up. Hold an arrow to keep moving.
 
 | OK | Back | Hold Back | Keep holding Back |
 |:---:|:---:|:---:|:---:|
-| <img src="images/main-ok.png" alt="main ok screen" width="120"> | <img src="images/main-back.png" alt="main back screen" width="120"> | <img src="images/main-home.png" alt="main home screen" width="120"> | Keep holding until the screen says **Power** |
+| <img src="images/main-ok.png" alt="main ok screen" width="120"> | <img src="images/main-back.png" alt="main back screen" width="120"> | <img src="images/main-home.png" alt="main home screen" width="120"> | <img src="images/main-power.png" alt="main power screen" width="120"> |
 | Select | Go back | Home | Power |
 
 - **Home:** hold Back until the house lights up, then let go.
@@ -52,7 +52,7 @@ Hold OK on the main screen to get here.
 
 | OK | Back | Hold Back |
 |:---:|:---:|:---:|
-| <img src="images/media-ok.png" alt="media ok screen" width="120"> | <img src="images/media-back.png" alt="media back screen" width="120"> | Hold until Options opens |
+| <img src="images/media-ok.png" alt="media ok screen" width="120"> | <img src="images/media-back.png" alt="media back screen" width="120"> | <img src="images/options.png" alt="options screen" width="120"> |
 | Play / pause | Return to the main screen | Open Options |
 
 - **Mute:** hold OK.
@@ -63,6 +63,10 @@ not work on every setup.
 ## Options
 
 From the media screen, hold Back. Use Up and Down to choose, OK to select, and Back to leave.
+
+| Options | Confirmation |
+|:---:|:---:|
+| <img src="images/options.png" alt="options screen" width="120"> | <img src="images/options-confirm.png" alt="options confirm screen" width="120"> |
 
 | Option | What it does |
 |---|---|
