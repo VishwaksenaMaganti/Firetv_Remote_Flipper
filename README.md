@@ -56,6 +56,8 @@ Hold the Flipper upright: screen at the top, buttons at the bottom.
 | Hold Back | Home | Options |
 | Keep holding Back (about 2 seconds) | Power | |
 
+To close the app: hold OK, hold Back, then choose **Exit app**.
+
 The [user guide](docs/USER_GUIDE.md) shows every button with a
 screenshot, and covers options, unpairing and troubleshooting.
 

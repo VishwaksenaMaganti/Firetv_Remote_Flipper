@@ -100,6 +100,7 @@ over HDMI-CEC or Amazon's Fire TV phone app.
 | **Failed (XX)** | Choose **Pair again** and restart the Stick. If it keeps happening, open an issue with the code |
 | **PIN mode** | The app could not turn on no-PIN pairing on this firmware. See [technical notes](DEVELOPMENT.md#no-pin-pairing) |
 | The app won't open, or shows an API or version error | The app was built for different firmware. [Build it](DEVELOPMENT.md) for yours |
+| Volume, mute or power does nothing | On the Fire TV, open **Settings → Equipment Control** and check that your TV or soundbar is set up. Menu names vary by model |
 | Arrows go the wrong way | Hold the Flipper upright, with the screen above the buttons |
 | Stopped working after a firmware update | Rebuild the app for the new firmware |
 

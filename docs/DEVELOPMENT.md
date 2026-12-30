@@ -27,7 +27,7 @@ ufbt
 ufbt launch
 ```
 
-The result is `dist/firetv_remote.fap`.
+The result is `dist/firetv_remote.fap`. To install it, copy it to `SD Card/apps/Bluetooth/`.
 
 ## Source files
 
