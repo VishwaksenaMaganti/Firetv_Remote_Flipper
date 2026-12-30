@@ -1,43 +1,72 @@
 # User guide
 
+## How to hold it
+
+<img src="images/how-to-hold.png" alt="Drawing of the Flipper held upright, with the screen at the top, arrows and OK below it, and the Back button at the bottom left" width="480">
+
+Turn the Flipper so that the screen is at the top and the buttons are at the bottom. The
+arrows then match what you see on the TV.
+
 ## Pairing for the first time
 
-1. On the Flipper, open **Apps → Bluetooth → Fire TV Remote**. The app starts in
-   pairing mode and shows **Searching**.
+1. On the Flipper, open **Apps → Bluetooth → Fire TV Remote**. The app starts in pairing
+   mode and shows **Searching**.
 2. Hold the Flipper within a metre or so of the Fire TV Stick.
 3. Unplug the Stick's power and plug it back in.
 4. Wait for the screen saying the remote can't be found.
-5. Give it a minute or two. The Flipper changes to **Connecting**, then **Connected**,
-   and its blue light turns on.
+5. Give it a minute or two. The Flipper changes to **Connecting**, then **Connected**, and
+   its blue light turns on.
+
+| 1. Searching | 2. Connecting | 3. Connected |
+|:---:|:---:|:---:|
+| <img src="images/searching.png" alt="searching screen" width="120"> | <img src="images/connecting.png" alt="connecting screen" width="120"> | <img src="images/main.png" alt="main screen" width="120"> |
 
 Next time, just open the app. It reconnects to the same Stick by itself.
 
-## Screens
+## Main screen
 
-### Main screen
+The button you press lights up. Hold an arrow to keep moving.
 
-The round pad moves around the Fire TV, and OK selects.
+| Up | Down | Left | Right |
+|:---:|:---:|:---:|:---:|
+| <img src="images/main-up.png" alt="main up screen" width="120"> | <img src="images/main-down.png" alt="main down screen" width="120"> | <img src="images/main-left.png" alt="main left screen" width="120"> | <img src="images/main-right.png" alt="main right screen" width="120"> |
+| Move up | Move down | Move left | Move right |
 
-- **Back:** go back
-- **Hold Back:** Home
-- **Hold OK:** open the media screen
+| OK | Back | Hold Back | Keep holding Back |
+|:---:|:---:|:---:|:---:|
+| <img src="images/main-ok.png" alt="main ok screen" width="120"> | <img src="images/main-back.png" alt="main back screen" width="120"> | <img src="images/main-home.png" alt="main home screen" width="120"> | Keep holding until the screen says **Power** |
+| Select | Go back | Home | Power |
 
-### Media screen
+- **Home:** hold Back until the house lights up, then let go.
+- **Power:** keep holding Back, for about 2 seconds in total, until the screen says **Power**.
+- **Media screen:** hold OK.
 
-- **Up / Down:** volume
-- **Left / Right:** rewind and fast forward
-- **OK:** play or pause
-- **Hold OK:** mute
-- **Back:** return to the main screen
-- **Hold Back:** open Options
+## Media screen
 
-Volume and mute depend on how the Stick controls your TV or soundbar, so they may not
-work on every setup.
+Hold OK on the main screen to get here.
 
-### Options
+| Up | Down | Left | Right |
+|:---:|:---:|:---:|:---:|
+| <img src="images/media-up.png" alt="media up screen" width="120"> | <img src="images/media-down.png" alt="media down screen" width="120"> | <img src="images/media-left.png" alt="media left screen" width="120"> | <img src="images/media-right.png" alt="media right screen" width="120"> |
+| Volume up | Volume down | Rewind | Fast forward |
+
+| OK | Back | Hold Back |
+|:---:|:---:|:---:|
+| <img src="images/media-ok.png" alt="media ok screen" width="120"> | <img src="images/media-back.png" alt="media back screen" width="120"> | Hold until Options opens |
+| Play / pause | Return to the main screen | Open Options |
+
+- **Mute:** hold OK.
+
+Volume, mute and power depend on how the Stick controls your TV or soundbar, so they may
+not work on every setup.
+
+## Options
+
+From the media screen, hold Back. Use Up and Down to choose, OK to select, and Back to leave.
 
 | Option | What it does |
 |---|---|
+| Power | Presses the power button |
 | Menu key | Presses the Fire TV Menu (three lines) button |
 | Pair again | **Erases the pairing** and starts again |
 | Keyboard / TV remote | Switches mode. **This also erases the pairing** |

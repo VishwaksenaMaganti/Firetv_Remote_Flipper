@@ -18,6 +18,7 @@
 #define TICK_MS           (250)
 #define ADV_REFRESH_TICKS (200)
 #define KEY_TAP_MS        (40)
+#define POWER_EXTRA_MS    (1500) /* on top of the normal long press */
 
 typedef enum {
     KeyPageNone,
@@ -41,6 +42,7 @@ static const RemoteKey key_back = {KeyPageKeyboard, 0xF1};
 static const RemoteKey key_home = {KeyPageConsumer, 0x0223};
 
 static const RemoteKey key_menu = {KeyPageConsumer, 0x0040};
+static const RemoteKey key_power = {KeyPageConsumer, 0x0030};
 static const RemoteKey key_play = {KeyPageConsumer, 0x00CD};
 static const RemoteKey key_rewind = {KeyPageConsumer, 0x00B4};
 static const RemoteKey key_forward = {KeyPageConsumer, 0x00B3};
@@ -67,6 +69,8 @@ typedef struct {
     volatile uint8_t pair_error;
     uint32_t searching_ticks;
     const RemoteKey* held;
+    bool back_held; /* long press on the main screen, Home not sent yet */
+    uint32_t back_held_since;
 } App;
 
 static void app_send(App* app, const RemoteKey* key, bool down) {
@@ -180,8 +184,19 @@ static void app_input_remote(App* app, Page page, const InputEvent* event) {
             if(media) {
                 app_set_page(app, PageSettings);
             } else {
-                app_tap(app, &key_home);
+                /* Home if released soon, Power if held on */
+                app->back_held = true;
+                app->back_held_since = furi_get_tick();
             }
+        } else if(event->type == InputTypeRepeat && app->back_held) {
+            if(furi_get_tick() - app->back_held_since >= furi_ms_to_ticks(POWER_EXTRA_MS)) {
+                app->back_held = false;
+                with_view_model(app->view, RemoteModel * model, { model->power = true; }, true);
+                app_tap(app, &key_power);
+            }
+        } else if(event->type == InputTypeRelease && app->back_held) {
+            app->back_held = false;
+            app_tap(app, &key_home);
         }
     }
 }
@@ -216,7 +231,9 @@ static void app_input_settings(App* app, const InputEvent* event) {
             },
             true);
     } else if(event->key == InputKeyOk && event->type == InputTypeShort) {
-        if(setting == SettingMenuKey) {
+        if(setting == SettingPower) {
+            app_tap(app, &key_power);
+        } else if(setting == SettingMenuKey) {
             app_tap(app, &key_menu);
         } else if(setting == SettingExit) {
             view_dispatcher_stop(app->view_dispatcher);
@@ -248,6 +265,7 @@ static bool app_input_callback(InputEvent* event, void* context) {
             } else if(event->type == InputTypeRelease) {
                 model->pressed = InputKeyMAX;
                 model->long_press = false;
+                model->power = false;
             }
         },
         true);

@@ -72,6 +72,16 @@ static void icon_home(Canvas* canvas, int32_t x, int32_t y) {
     canvas_draw_line(canvas, x - 1, y + 1, x + 1, y + 1);
 }
 
+static void icon_power(Canvas* canvas, int32_t x, int32_t y) {
+    canvas_draw_circle(canvas, x, y + 1, 5);
+    canvas_draw_circle(canvas, x, y + 1, 4);
+    /* Gap at the top with the stem inside it */
+    canvas_invert_color(canvas);
+    canvas_draw_box(canvas, x - 2, y - 5, 5, 4);
+    canvas_invert_color(canvas);
+    canvas_draw_box(canvas, x, y - 6, 1, 7);
+}
+
 static void icon_play_pause(Canvas* canvas, int32_t x, int32_t y) {
     draw_solid_triangle(canvas, x - 5, y, 9, 5, CanvasDirectionLeftToRight);
     canvas_draw_box(canvas, x + 1, y - 4, 2, 9);
@@ -246,6 +256,10 @@ static void draw_status(Canvas* canvas, const RemoteModel* model) {
     char text[20];
     if(!ftv_profile_no_pin_ready()) {
         strlcpy(text, "PIN mode", sizeof(text));
+    } else if(model->power) {
+        strlcpy(text, "Power", sizeof(text));
+    } else if(model->page == PageNav && model->pressed == InputKeyBack && model->long_press) {
+        strlcpy(text, "Keep: power", sizeof(text));
     } else if(model->link == FtvLinkPaired) {
         strlcpy(text, model->page == PageMedia ? "Media" : "Connected", sizeof(text));
     } else if(model->link == FtvLinkConnected) {
@@ -287,7 +301,7 @@ static void draw_remote(Canvas* canvas, const RemoteModel* model) {
         draw_footer(canvas, icon_mute);
     } else {
         draw_pill(canvas, 1, icon_back, "Tap", tap);
-        draw_pill(canvas, 33, icon_home, "Hold", hold);
+        draw_pill(canvas, 33, model->power ? icon_power : icon_home, "Hold", hold);
         draw_footer(canvas, icon_play_pause);
     }
 }
@@ -297,6 +311,9 @@ static void draw_settings(Canvas* canvas, const RemoteModel* model) {
     for(uint8_t i = 0; i < SettingCount; i++) {
         const char* label = "";
         switch(i) {
+        case SettingPower:
+            label = "Power";
+            break;
         case SettingMenuKey:
             label = "Menu key";
             break;
@@ -311,21 +328,21 @@ static void draw_settings(Canvas* canvas, const RemoteModel* model) {
             break;
         }
         const bool selected = i == model->setting;
-        const int32_t y = 19 + i * 18;
+        const int32_t y = 16 + i * 16;
         if(selected) {
-            canvas_draw_rbox(canvas, 0, y, SCREEN_W, 16, 4);
+            canvas_draw_rbox(canvas, 0, y, SCREEN_W, 15, 4);
             canvas_set_color(canvas, ColorWhite);
             if(model->confirm) label = "Sure? OK";
         }
         canvas_set_font(canvas, selected ? FontPrimary : FontSecondary);
-        canvas_draw_str(canvas, 5, y + 12, label);
+        canvas_draw_str(canvas, 5, y + 11, label);
         canvas_set_color(canvas, ColorBlack);
     }
 
     canvas_set_font(canvas, FontSecondary);
     if(model->confirm) {
-        canvas_draw_str_aligned(canvas, PAD_X, 96, AlignCenter, AlignTop, "This erases");
-        canvas_draw_str_aligned(canvas, PAD_X, 105, AlignCenter, AlignTop, "the pairing");
+        canvas_draw_str_aligned(canvas, PAD_X, 98, AlignCenter, AlignTop, "This erases");
+        canvas_draw_str_aligned(canvas, PAD_X, 107, AlignCenter, AlignTop, "the pairing");
     }
     icon_back(canvas, 11, 122);
     canvas_draw_str(canvas, 22, 126, "Back");

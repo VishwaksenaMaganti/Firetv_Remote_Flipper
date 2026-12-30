@@ -14,6 +14,7 @@ typedef enum {
 } Page;
 
 typedef enum {
+    SettingPower,
     SettingMenuKey,
     SettingPairAgain,
     SettingMode,
@@ -30,6 +31,7 @@ typedef struct {
     bool confirm; /* the selected setting is waiting for a second OK */
     InputKey pressed; /* InputKeyMAX when nothing is pressed */
     bool long_press; /* the pressed key has been held */
+    bool power; /* Back was held long enough to send Power */
     uint8_t frame; /* animation counter */
 } RemoteModel;
 

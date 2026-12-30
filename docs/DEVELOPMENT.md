@@ -61,6 +61,7 @@ Voice is not supported.
 | Select | Keyboard | `0x58` (`0x28` in keyboard mode) |
 | Back | Keyboard | `0xF1` |
 | Home | Consumer | `0x0223` |
+| Power | Consumer | `0x0030` |
 | Menu | Consumer | `0x0040` |
 | Play/pause, rewind, fast forward | Consumer | `0x00CD`, `0x00B4`, `0x00B3` |
 | Volume up, volume down, mute | Consumer | `0x00E9`, `0x00EA`, `0x00E2` |

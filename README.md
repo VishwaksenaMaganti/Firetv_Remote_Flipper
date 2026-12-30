@@ -3,9 +3,11 @@
 Use a Flipper Zero as a Bluetooth remote for an Amazon Fire TV Stick, even if you
 have lost the original remote. No Wi-Fi, phone or OTG cable is needed.
 
+![The searching, main and media screens](docs/images/overview.png)
+
 - Pairs from the Fire TV's "remote not found" screen, with no PIN
 - Upright layout, held like a normal remote, with a large round pad
-- Navigation, Back, Home, play/pause, rewind, fast forward, volume, mute and Menu
+- Power, navigation, Back, Home, play/pause, rewind, fast forward, volume, mute and Menu
 - Hold a direction to keep scrolling
 - Remembers the pairing, separately from the Flipper mobile app
 - Optional keyboard mode (experimental)
@@ -42,6 +44,8 @@ Tried another combination? Please open an issue and say how it went.
 
 Hold the Flipper upright: screen at the top, buttons at the bottom.
 
+<img src="docs/images/how-to-hold.png" alt="Drawing of the Flipper held upright, with the Back button at the bottom left" width="420">
+
 | Button | Main screen | Media screen |
 |---|---|---|
 | Up / Down | Move | Volume up / down |
@@ -50,8 +54,10 @@ Hold the Flipper upright: screen at the top, buttons at the bottom.
 | Hold OK | Open the media screen | Mute |
 | Back | Back | Return to the main screen |
 | Hold Back | Home | Options |
+| Keep holding Back (about 2 seconds) | Power | |
 
-The [user guide](docs/USER_GUIDE.md) covers options, unpairing and troubleshooting.
+The [user guide](docs/USER_GUIDE.md) shows every button with a
+screenshot, and covers options, unpairing and troubleshooting.
 
 ## Documentation
 
